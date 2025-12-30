@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer Checkers Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Checkers Game</h1>
+            <div class="game-info">
+                <div class="player-info">
+                    <div class="player red-player">
+                        <span class="player-label">Red Player</span>
+                        <span class="timer" id="redTimer">05:00</span>
+                    </div>
+                    <div class="current-turn" id="currentTurn">Red's Turn</div>
+                    <div class="player black-player">
+                        <span class="player-label">Black Player (AI)</span>
+                        <span class="timer" id="blackTimer">05:00</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="game-container">
+                <canvas id="gameBoard" width="640" height="640"></canvas>
+                <div class="game-status" id="gameStatus"></div>
+            </div>
+
+            <aside class="controls">
+                <div class="button-group">
+                    <button id="newGameBtn" class="btn btn-primary">New Game</button>
+                    <button id="undoBtn" class="btn btn-secondary">Undo Move</button>
+                    <button id="saveGameBtn" class="btn btn-secondary">Save Game</button>
+                    <button id="loadGameBtn" class="btn btn-secondary">Load Game</button>
+                </div>
+
+                <div class="game-mode">
+                    <label>
+                        <input type="radio" name="gameMode" value="ai" checked> vs AI
+                    </label>
+                    <label>
+                        <input type="radio" name="gameMode" value="human"> vs Human
+                    </label>
+                </div>
+
+                <div class="move-history">
+                    <h3>Move History</h3>
+                    <div id="moveList" class="move-list"></div>
+                </div>
+
+                <div class="stats">
+                    <h3>Game Statistics</h3>
+                    <div class="stat-item">
+                        <span>Red Pieces:</span>
+                        <span id="redPieces">12</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Black Pieces:</span>
+                        <span id="blackPieces">12</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Move Count:</span>
+                        <span id="moveCount">0</span>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="ai.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
